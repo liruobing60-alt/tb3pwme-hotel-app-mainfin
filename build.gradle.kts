@@ -2,6 +2,8 @@ plugins {
 	java
 	id("org.springframework.boot") version "3.5.6"
 	id("io.spring.dependency-management") version "1.1.7"
+	checkstyle
+	pmd
 }
 
 group = "com.emse.tb3pwme.labs"
@@ -28,4 +30,16 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+checkstyle {
+	toolVersion = "10.12.5"
+	configFile = file("checkstyle.xml")
+}
+
+pmd {
+	isConsoleOutput = true
+	toolVersion = "6.55.0"
+	ruleSets = listOf()
+	ruleSetFiles = files("${project.rootDir}/config/pmd/ruleset.xml")
 }
